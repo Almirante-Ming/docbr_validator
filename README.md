@@ -1,4 +1,4 @@
-# cpf-br
+# docbr_validator
 
 Validate and generate Brazilian CPF and CNPJ numbers (including the
 alphanumeric CNPJ issued from July 2026). Pure Python, no dependencies.
@@ -9,7 +9,7 @@ Valida e gera CPF e CNPJ (inclusive o CNPJ alfanumérico, a partir de julho
 de 2026). Python puro, sem dependências.
 
 ```python
-from cpf_br import validate, generate, generate_invalid, check_digits, format_cpf
+from docbr_validator import validate, generate, generate_invalid, check_digits, format_cpf
 
 validate('529.982.247-25')   # True
 validate('52998224724')      # False (dígito verificador errado)
@@ -24,7 +24,7 @@ generate(rng=random.Random(1))  # PRNG semeável (testes reproduzíveis)
 ### CNPJ
 
 ```python
-from cpf_br import cnpj
+from docbr_validator import cnpj
 
 cnpj.validate('11.222.333/0001-81')    # True (numérico)
 cnpj.validate('12.ABC.345/01DE-35')    # True (alfanumérico)
@@ -49,13 +49,13 @@ weights; check digits stay numeric. Every numeric CNPJ remains valid.
 The repository root is the package:
 
 ```bash
-git submodule add https://github.com/Almirante-Ming/cpf-br.git path/to/cpf_br
+git submodule add https://github.com/Almirante-Ming/docbr_validator.git path/to/docbr_validator
 ```
 
 ## Tests
 
 ```bash
-cd .. && python -m unittest cpf_br.tests.test_cpf cpf_br.tests.test_cnpj
+cd .. && python -m unittest docbr_validator.tests.test_cpf docbr_validator.tests.test_cnpj
 ```
 
 MIT license.

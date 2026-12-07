@@ -1,7 +1,7 @@
 import random
 import unittest
 
-from cpf_br import cnpj
+from docbr_validator import cnpj
 
 
 class CnpjValidateTests(unittest.TestCase):

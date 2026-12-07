@@ -1,6 +1,6 @@
 import unittest
 
-from cpf_br import check_digits, digits, format_cpf, generate, generate_invalid, validate
+from docbr_validator import check_digits, digits, format_cpf, generate, generate_invalid, validate
 
 
 class ValidateTests(unittest.TestCase):
