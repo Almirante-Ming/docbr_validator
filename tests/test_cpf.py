@@ -46,6 +46,11 @@ class GenerateTests(unittest.TestCase):
             self.assertNotEqual(cpf, cpf[0] * 11)
             self.assertFalse(validate(cpf))
 
+    def test_seeded_rng_is_reproducible(self):
+        import random
+        self.assertEqual(generate(rng=random.Random(3)), generate(rng=random.Random(3)))
+        self.assertTrue(validate(generate(rng=random.Random(3))))
+
     def test_check_digits(self):
         self.assertEqual(check_digits('123456789'), '09')
         self.assertEqual(check_digits('529982247'), '25')

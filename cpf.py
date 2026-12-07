@@ -62,29 +62,30 @@ def format_cpf(value):
     return f'{number[:3]}.{number[3:6]}.{number[6:9]}-{number[9:]}'
 
 
-def _base():
+def _base(rng=None):
+    rng = rng or _rng
     while True:
-        base = ''.join(str(_rng.randrange(10)) for _ in range(9))
+        base = ''.join(str(rng.randrange(10)) for _ in range(9))
         if base != base[0] * 9:
             return base
 
 
-def generate(mask=False):
+def generate(mask=False, rng=None):
     """A random CPF with valid check digits.
 
-    Warning: any valid number may belong to a real person. Use it for tests,
-    never as a stand-in for someone's real CPF.
+    Warning: any valid number may belong to a real person. `rng` is any
+    object with `randrange` (default: `random.SystemRandom`).
     """
-    base = _base()
+    base = _base(rng)
     number = base + check_digits(base)
     return format_cpf(number) if mask else number
 
 
-def generate_invalid():
+def generate_invalid(rng=None):
     """A random 11-digit number whose check digits are wrong on purpose
     (each correct digit + 1, mod 10), so it can never be anyone's CPF.
     Useful as a recognizable placeholder."""
-    base = _base()
+    base = _base(rng)
     good = check_digits(base)
     bad = ''.join(str((int(d) + 1) % 10) for d in good)
     return base + bad
